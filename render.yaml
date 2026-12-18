@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: careerpath-ai
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: "python app.py"
