@@ -1,34 +1,34 @@
+            "text/html; charset=utf-8"
+        )
+        self.send_header(
+            "Content-Length",
+            str(len(content))
+        )
+        self.end_headers()
 
-from http.server import HTTPServer, BaseHTTPRequestHandler
-from urllib.parse import urlparse, parse_qs
-from html import escape
-import webbrowser
-import os
+        self.wfile.write(content)
 
-CAREERS = {
-    "Data Analyst": {
-        "skills": ["Python", "SQL", "Excel", "Power BI", "Statistics"],
-        "interests": ["Data", "Business", "Technology"],
-        "description": "Analyze data and create meaningful business insights."
-    },
-    "Data Scientist": {
-        "skills": ["Python", "SQL", "Machine Learning", "Statistics", "Pandas"],
-        "interests": ["Data", "AI", "Research"],
-        "description": "Use data and analytical methods to solve problems."
-    },
-    "Web Developer": {
-        "skills": ["HTML", "CSS", "JavaScript", "Python", "Git"],
-        "interests": ["Technology", "Design", "Coding"],
-        "description": "Create websites and interactive applications."
-    },
-    "Software Developer": {
-        "skills": ["Python", "Java", "C++", "SQL", "Git"],
-        "interests": ["Technology", "Coding", "Problem Solving"],
-        "description": "Build software and computer applications."
-    },
-    "Cybersecurity Analyst": {
-        "skills": ["Networking", "Linux", "Python", "Security", "SQL"],
-        "interests": ["Security", "Technology", "Networking"],
-        "description": "Protect digital systems and information."
-    },
-    "Business Analyst": {
+    def log_message(self, format, *args):
+        pass
+
+
+if __name__ == "__main__":
+
+    port = int(os.environ.get("PORT", 8000))
+
+    server = HTTPServer(
+        ("0.0.0.0", port),
+        CareerHandler
+    )
+
+    print("===================================")
+    print("       CAREERPATH AI 2.0")
+    print("===================================")
+    print("Website is running!")
+    print(f"Open http://127.0.0.1:{port}")
+    print("Press CTRL + C to stop the server.")
+
+    if os.environ.get("RENDER") is None:
+        webbrowser.open(f"http://127.0.0.1:{port}")
+
+    server.serve_forever()
